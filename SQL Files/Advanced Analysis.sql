@@ -1,0 +1,49 @@
+-- SELECT * FROM recruitment_staging;
+-- USE project_portfolio;
+-- SELECT
+--     YEAR(Application_Date) AS application_year,
+--     MONTH(Application_Date) AS application_month,
+--     COUNT(*) AS total_applications
+-- FROM recruitment_staging
+-- GROUP BY
+--     YEAR(Application_Date),
+--     MONTH(Application_Date)
+-- ORDER BY
+--     application_year,
+--     application_month;
+
+-- SELECT
+--     Recruitment_Source,
+--     COUNT(*) AS total_applications,
+--     SUM(CASE WHEN Application_Status = 'Hired' THEN 1 ELSE 0 END) AS total_hired,
+--     ROUND(
+--         100.0 * SUM(CASE WHEN Application_Status = 'Hired' THEN 1 ELSE 0 END)
+--         / COUNT(*), 2
+--     ) AS hiring_conversion_rate
+-- FROM recruitment_staging
+-- GROUP BY Recruitment_Source
+-- ORDER BY hiring_conversion_rate DESC;
+
+-- SELECT
+--     Department,
+--     ROUND(AVG(DATEDIFF(Hire_Date, Application_Date)), 2)
+--         AS avg_days_to_hire
+-- FROM recruitment_staging
+-- WHERE Application_Status = 'Hired'
+--   AND Hire_Date IS NOT NULL
+-- GROUP BY Department
+-- ORDER BY avg_days_to_hire;
+
+-- SELECT
+--     Department,
+--     COUNT(*) AS total_applications,
+--     SUM(CASE WHEN Application_Status = 'Rejected' THEN 1 ELSE 0 END)
+--         AS rejected_candidates,
+--     ROUND(
+--         100.0 * SUM(CASE WHEN Application_Status = 'Rejected' THEN 1 ELSE 0 END)
+--         / COUNT(*), 2
+--     ) AS rejection_rate
+-- FROM recruitment_staging
+-- GROUP BY Department
+-- ORDER BY rejection_rate DESC;
+

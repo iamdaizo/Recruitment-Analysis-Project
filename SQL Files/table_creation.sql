@@ -1,0 +1,17 @@
+-- CREATE TABLE recruitment_staging(
+--     Application_ID VARCHAR(100), 
+--     Application_Date VARCHAR(100),
+--     Candidate_City VARCHAR(100), 
+--     Department VARCHAR(100),
+--     Job_Position VARCHAR(100), 
+--     Experience_Years VARCHAR(100),
+--     Recruitment_Source VARCHAR(100), 
+--     Application_Status VARCHAR(100),
+--     Screening_Date VARCHAR(100), 
+--     Assessment_Date VARCHAR(100),
+--     Interview_Date VARCHAR(100), 
+--     Offer_Date VARCHAR(100),
+--     Hire_Date VARCHAR(100), 
+--     Rejection_Date VARCHAR(100),
+--     Withdrawal_Date VARCHAR(100)
+-- );
